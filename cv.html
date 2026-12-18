@@ -1,0 +1,188 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fabian Sih — Résumé</title>
+<style>
+  :root{--ink:#0e1013;--bone:#dfe4ea;--dim:#7d858f;--hot:#d4ff3a;--line:rgba(223,228,234,.14)}
+  .bar{position:sticky;top:0;z-index:5;display:flex;justify-content:space-between;align-items:center;padding:14px 28px;
+       background:rgba(14,16,19,.94);border-bottom:1px solid var(--line);font-size:12px;letter-spacing:.12em;text-transform:uppercase}
+  .bar a{text-decoration:none}.bar a:hover{color:var(--hot)}
+  .bar button{background:var(--hot);color:var(--ink);border:0;font:600 12px "IBM Plex Mono",monospace;letter-spacing:.16em;
+              text-transform:uppercase;padding:9px 14px;cursor:pointer}
+  .bar button:hover{background:var(--bone)}
+
+
+@page{size:A4;margin:0}
+*{box-sizing:border-box;margin:0}
+body{color:#1e2731;font:11pt/1.34 Calibri,Arial;print-color-adjust:exact}
+article{width:210mm;min-height:296.7mm;padding:16mm 17mm 17mm;position:relative;break-after:page}
+article:last-child{break-after:auto}
+article:first-of-type{line-height:1.43}
+article:first-of-type section{margin-top:7mm}
+article:first-of-type li+li{margin-top:1.3mm}
+article:first-of-type .item+.item{margin-top:5mm}
+header,.item-head,footer,.running{display:flex;justify-content:space-between;align-items:baseline;gap:3mm}
+header{align-items:center;border-bottom:2px solid var(--accent);padding-bottom:4mm}
+.name{font:bold 32pt/1.1 Arial;letter-spacing:-1.5px}
+.role{font-weight:bold;color:var(--accent);margin-top:2mm}
+.contact{text-align:right;font-size:10pt;line-height:1.55}
+.contact a{color:#b6f3ed;text-decoration:underline;text-underline-offset:2px}
+a{color:inherit;text-decoration:none}
+.intro,section{margin-top:5mm}
+h2{font:bold 12pt Arial;color:var(--accent);border-bottom:1px solid #becac9;padding-bottom:1.2mm;margin-bottom:2.6mm}
+.item+.item{margin-top:3.4mm}
+.item-head{font-size:11.5pt}
+.item-head>span,.sub{font:10pt/1.35 Calibri;color:#485562}
+.item-head>span{white-space:nowrap}
+ul{padding-left:5mm;margin-top:1mm}
+li+li{margin-top:.65mm}
+li::marker{color:var(--accent)}
+dl{display:grid;grid-template-columns:32mm auto;gap:1.5mm 2mm}
+dt{font-weight:bold}
+.lvl{color:#52616b;font-size:10pt}
+footer{position:absolute;bottom:9mm;left:17mm;right:17mm;border-top:1px solid #ccd5da;padding-top:2mm;font-size:9pt;color:#52616b}
+.running{color:var(--accent);font-weight:bold;border-bottom:2px solid;padding-bottom:2mm}
+
+body{--accent:#154d79;-webkit-print-color-adjust:exact}
+header{background:#142e46;color:white;margin:-16mm -17mm 0;padding:13mm 17mm 6mm;border:0}
+.role{color:#a6e8df;font-family:Consolas}
+.name{letter-spacing:-1px}
+h2{font:bold 12pt Consolas;letter-spacing:1px;text-transform:uppercase;border:0;border-left:4px solid #138477;padding:0 0 0 2.5mm}
+.item-head>span{font:9pt Consolas}
+.skills{background:#edf4f7;padding:3mm}
+dt{color:var(--accent)}
+
+  @media screen {
+    body{background:var(--ink)}
+    .bar{color:var(--bone);font-family:Consolas,monospace}
+    article{background:white;margin:26px auto;max-width:100%;box-shadow:0 12px 40px #0005}
+  }
+  @media screen and (max-width:795px){
+    article{padding:22px;margin:12px auto;min-height:0}
+    header{margin:-22px -22px 0;padding:22px}
+    header,.item-head{flex-direction:column;align-items:flex-start;gap:5px}
+    .contact{text-align:left}
+    dl{grid-template-columns:1fr;gap:2px}
+    dd+dt{margin-top:6px}
+    footer{position:static;margin-top:24px}
+    .bar{padding:10px;letter-spacing:0}
+    .bar button{padding:9px;letter-spacing:0}
+    .running,.bar,footer{flex-wrap:wrap}
+  }
+  @media print {
+    .bar{display:none}
+  }
+</style>
+</head>
+<body>
+<nav class="bar">
+  <a href="index.html#about">◀ Back to site</a>
+  <button onclick="print()">Save as PDF ↓</button>
+</nav>
+<article>
+<header class="cv">
+    <div>
+      <div class="name">Fabian Sih</div>
+      <div class="role">Gameplay Programmer · Unity / C# / C++</div>
+    </div>
+    <div class="contact">
+      <a href="mailto:fabian21sih@gmail.com">fabian21sih@gmail.com</a><br>
+      <a href="https://www.linkedin.com/in/fabiansih/">linkedin.com/in/fabiansih</a><br>
+      <a href="https://abianusegithub.github.io">abianusegithub.github.io</a>
+    </div>
+  </header>
+<p class="intro">Gameplay programmer specialising in Unity and C#. I build combat systems, enemy AI and movement mechanics, and have delivered interactive applications for SBS Transit and Sentosa. For Kaldora, I built a weapon upgrade system and verified that upgrades persisted across saves.</p>
+<section>
+    <h2>Skills</h2>
+    <dl class="skills">
+      <dt>Languages</dt><dd>C++ <span class="lvl">(advanced)</span> · C# <span class="lvl">(advanced)</span> · HLSL <span class="lvl">(intermediate)</span> · C · Java · HTML/CSS/JS <span class="lvl">(basic)</span></dd>
+      <dt>Engines &amp; tools</dt><dd>Unity <span class="lvl">(advanced)</span> · Git <span class="lvl">(advanced)</span> · OpenGL <span class="lvl">(intermediate)</span> · Unreal · Blender · Figma · PlayFab&nbsp;<span class="lvl">(basic)</span> · Claude Code with MCP tools for Unity and Blender</dd>
+      <dt>Gameplay areas</dt><dd>Enemy AI &amp; state machines · movement &amp; combat · procedural generation · physics &amp; IK · networking · shaders &amp; post-processing · AR/VR · console development</dd>
+      <dt>Soft skills</dt><dd>Client communication · teamwork · technical writing · presenting</dd>
+    </dl>
+  </section>
+<section>
+    <h2>Experience</h2>
+    <div class="item">
+      <div class="item-head"><b>Intern, AviationLearn <span class="sub">· client: SBS Transit</span></b><span>Mar 2026 – May 2026</span></div>
+      <ul>
+        <li>Completed features and fixed bugs for one of three train systems in a Unity Android training app delivered to SBS Transit.</li>
+        <li>Turned breakdown procedures into about 25 interactive scenarios of roughly 15 steps each, including touch gestures for operating switches.</li>
+        <li>Built new features within the lead programmer's event-driven framework, keeping system communication consistent across all 3 trains.</li>
+        <li>Received an extension offer as AviationLearn’s first programming intern from NYP.</li>
+      </ul>
+    </div>
+    <div class="item">
+      <div class="item-head"><b>Final Year Project <span class="sub">· client: Sentosa</span></b><span>May 2026 – Aug 2026</span></div>
+      <ul>
+        <li>Developed a web AR learning-journey app (Unity, WebXR/MindAR, Firebase) on how Sentosa keeps the island green, as 1 of 3 programmers in a 10-person team; handed over to Sentosa.</li>
+        <li>Built a new nature-trail maze minigame where players navigate a forest without trampling plants while spotting wildlife, teaching responsible behaviour in nature.</li>
+        <li>Reworked the previous team's gardening minigame into a full food-waste loop: compost scraps, then grow fresh produce from the compost.</li>
+        <li>Built a student progress journal and a real-time teacher dashboard on Firebase, letting students review completed checkpoints and teachers track each student across the trail's 4 checkpoints live.</li>
+      </ul>
+    </div>
+  </section>
+<footer>Fabian Sih &nbsp; / &nbsp; abianusegithub.github.io<span>1 / 2</span></footer>
+</article>
+<article>
+<div class="running">Fabian Sih <span>Gameplay Programmer</span></div>
+<section>
+    <h2>Selected projects </h2>
+    <div class="item">
+      <div class="item-head"><b>Boss Fight &amp; Custom Post-Processing</b><span>Unity 6 · URP · Solo · 2025</span></div>
+      <ul>
+        <li>Built a pluggable state machine from ScriptableObject states, actions and decisions, so new enemy behaviour is new assets instead of code edits; reused it across 3 games.</li>
+        <li>Wrote 7 custom URP renderer features in HLSL (bloom, chromatic aberration, colourscale, distortion, Gaussian blur, vignette, screen shatter), driven by gameplay through Volume parameters.</li>
+        <li>Created a cinematic finisher driven entirely by animation events: orbital camera, FOV pulse, camera shake and hit detection, tuned without touching code.</li>
+      </ul>
+    </div>
+    <div class="item">
+      <div class="item-head"><b>Survival Island <span class="sub">· team project (WIU)</span></b><span>Unity · Team of 4 · 2025</span></div>
+      <ul>
+        <li>Built the procedural island generator: layered noise with a falloff map, plus Poisson-disc sampling to spawn objects, enemies and the boss without overlap.</li>
+        <li>Implemented grappling, swinging, wall-running and sliding, with first/third-person camera switching.</li>
+        <li>Programmed the elephant boss's state machine and water-projectile attacks.</li>
+      </ul>
+    </div>
+    <div class="item">
+      <div class="item-head"><b>Spider Physics Sandbox</b><span>Unity · Solo · 2024</span></div>
+      <ul>
+        <li>Solved two-bone IK by hand (law of cosines) for a 6-legged procedural walk with raycast foot placement, plus boids flocking, soft bodies, cloth and ragdolls.</li>
+      </ul>
+    </div>
+    <div class="item">
+      <div class="item-head"><b>Networked Games</b><span>C++ · Unity Netcode · Solo · 2025</span></div>
+      <ul>
+        <li>Built a C++ chat server (custom packet protocol, I/O multiplexing, 2 party games) and a server-authoritative co-op boss fight where the server validates every hit, parry and revive.</li>
+      </ul>
+    </div>
+  </section>
+<section>
+    <h2>Education</h2>
+    <div class="item">
+      <div class="item-head"><b>Diploma in Game Development &amp; Technology, Nanyang Polytechnic</b><span>2024 – 2027</span></div>
+      <div class="sub">Relevant modules: Gameplay Programming, Game AI Programming, Game Physics Programming, Multiplayer Game Programming, Shader Optimisation, 2D &amp; 3D Game Engine Application, Game Console Development, XR App Development</div>
+    </div>
+    <div class="item">
+      <div class="item-head"><b>Polytechnic Foundation Programme, Nanyang Polytechnic</b><span>2023</span></div>
+    </div>
+    <div class="item">
+      <div class="item-head"><b>Montfort Secondary School</b><span>2019 – 2022</span></div>
+      <div class="sub">GCE N-Level</div>
+    </div>
+  </section>
+<section>
+    <h2>CCAs &amp; activities</h2>
+    <ul>
+      <li><b>NYP Open House</b> – Student helper; presented a talk to Polytechnic Foundation Programme students on why to join the GDT diploma.</li>
+      <li><b>Montfort Dance</b> – President (2021 – 2022); performed with the team at two Singapore Youth Festival Arts Presentations, earning a Certificate of Distinction each time.</li>
+      <li><b>Sec 1 Orientation, Montfort</b> – Planning committee member; helped plan and run orientation for incoming students.</li>
+    </ul>
+    <p style="margin-top:1.5mm"><b>Interests:</b> self-directed deep dives into new topics, most recently Blender combat animation and hand-solved inverse kinematics.</p>
+  </section>
+<footer>Fabian Sih &nbsp; / &nbsp; abianusegithub.github.io<span>2 / 2</span></footer>
+</article>
+</body>
+</html>

@@ -1,0 +1,235 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Boss fight, broken screen — Fabian Sih</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=IBM+Plex+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#0e1013; --ink2:#15181c; --bone:#dfe4ea; --dim:#7d858f; --hot:#d4ff3a; --line:rgba(223,228,234,.14);
+    --mono:"IBM Plex Mono",ui-monospace,monospace; --disp:"Anton",Impact,sans-serif;
+  }
+  *{box-sizing:border-box;margin:0}
+  body{background:var(--ink);color:var(--bone);font:14px/1.65 var(--mono);-webkit-font-smoothing:antialiased}
+  a{color:inherit;text-decoration:none}
+  ::selection{background:var(--hot);color:var(--ink)}
+  :focus-visible{outline:2px solid var(--hot);outline-offset:4px}
+  .wrap{padding:0 28px;max-width:1280px;margin:0 auto}
+
+  .hud{position:sticky;top:0;z-index:10;display:flex;justify-content:space-between;align-items:center;
+       padding:16px 28px;background:rgba(14,16,19,.92);border-bottom:1px solid var(--line);
+       font-size:12px;letter-spacing:.12em;text-transform:uppercase}
+  .hud a:hover{color:var(--hot)}
+  .back::before{content:"◀ "}
+  .mono-mark{font-family:var(--disp);font-size:20px;letter-spacing:.02em}
+
+  header.p{padding:56px 0 28px}
+  .stage-no{font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:var(--hot)}
+  h1{font:400 clamp(56px,9vw,132px)/.85 var(--disp);text-transform:uppercase;margin:10px 0 22px}
+  .lede{max-width:62ch;font-size:15px}
+  .facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));border:1px solid var(--line);margin-top:34px}
+  .facts div{padding:12px 14px;border-right:1px solid var(--line)}
+  .facts div:last-child{border-right:0}
+  .facts dt{font-size:10px;letter-spacing:.16em;text-transform:uppercase;color:var(--dim)}
+  .facts dd{margin:2px 0 0}
+
+  /* build */
+  .play{display:grid;grid-template-columns:1fr 260px;gap:0;border:1px solid var(--line);margin-top:28px}
+  .screen{position:relative;aspect-ratio:16/9;background:#000 url(img/boss.jpg) center/cover;display:grid;place-items:center}
+  .screen::before{content:"";position:absolute;inset:0;background:rgba(14,16,19,.55)}
+  .load{position:relative;background:var(--hot);color:var(--ink);border:0;font:600 13px var(--mono);letter-spacing:.2em;
+        text-transform:uppercase;padding:14px 22px;cursor:pointer}
+  .load small{display:block;font-weight:400;letter-spacing:.08em;font-size:11px;margin-top:2px}
+  .load:hover{background:var(--bone)}
+  .fs{position:absolute;right:10px;bottom:10px;background:var(--ink);border:1px solid var(--line);color:var(--bone);
+      font:11px var(--mono);letter-spacing:.14em;text-transform:uppercase;padding:4px 8px;cursor:pointer}
+  .controls{padding:18px;border-left:1px solid var(--line);background:var(--ink2)}
+  .controls h2{font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--dim);font-weight:400;margin-bottom:12px}
+  .controls dl{display:grid;grid-template-columns:auto 1fr;gap:6px 14px;font-size:13px}
+  .controls dt kbd{font:600 11px var(--mono);border:1px solid var(--line);border-bottom-width:2px;padding:1px 6px;white-space:nowrap}
+  .note{font-size:11px;color:var(--dim);margin-top:16px}
+  .mobile-only{display:none}
+
+  /* systems */
+  .sys-head{display:flex;justify-content:space-between;align-items:end;border-bottom:1px solid var(--bone);padding:90px 0 14px}
+  .sys-head h2{font:400 clamp(36px,5vw,64px)/.9 var(--disp);text-transform:uppercase}
+  .sys-head small{color:var(--dim);font-size:11px;letter-spacing:.14em;text-transform:uppercase}
+  .sys{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:40px;padding:48px 0;border-bottom:1px solid var(--line)}
+  .sys h3{font:400 clamp(28px,3vw,40px)/1 var(--disp);text-transform:uppercase;margin-bottom:18px}
+  .sys h3 span{color:var(--dim);margin-right:10px}
+  .pdo{display:grid;gap:14px}
+  .pdo b{display:block;font-size:10px;letter-spacing:.2em;text-transform:uppercase;color:var(--hot);font-weight:600}
+  .pdo p{color:#c9cfd6}
+  .media{display:grid;gap:12px;align-content:start}
+  .media img{width:100%;display:block;border:1px solid var(--line)}
+  pre{background:var(--ink2);border:1px solid var(--line);padding:16px 18px;overflow:auto;font:12.5px/1.6 var(--mono);color:#cfd6dd}
+  pre .c{color:#68717c} pre .k{color:var(--hot)} pre .s{color:#9fd3ff}
+  .file{font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:var(--dim);margin-bottom:-6px}
+  .todo{background:rgba(212,255,58,.12);outline:1px dashed rgba(212,255,58,.5);padding:0 3px}
+
+  /* next */
+  .next{display:flex;justify-content:space-between;align-items:center;padding:60px 0;gap:20px}
+  .next a{font:400 clamp(32px,5vw,72px)/.9 var(--disp);text-transform:uppercase}
+  .next a:hover{color:var(--hot)}
+  .next small{display:block;font:11px var(--mono);letter-spacing:.2em;color:var(--dim)}
+  .links{display:flex;gap:22px;font-size:12px;letter-spacing:.14em;text-transform:uppercase}
+  .links a:hover{color:var(--hot)}
+  footer{padding:18px 28px;border-top:1px solid var(--line);color:var(--dim);font-size:11px;letter-spacing:.1em;display:flex;justify-content:space-between}
+
+  #toast{position:fixed;left:50%;bottom:28px;translate:-50% 0;background:var(--bone);color:var(--ink);padding:8px 14px;
+         font-size:12px;letter-spacing:.2em;text-transform:uppercase;opacity:0;transition:opacity .2s;z-index:20}
+
+  @media (max-width:860px){
+    .wrap{padding:0 20px}
+    .play{grid-template-columns:1fr}.controls{border-left:0;border-top:1px solid var(--line)}
+    .sys{grid-template-columns:1fr;gap:24px}
+    .desktop-only{display:none}.mobile-only{display:block}
+  }
+  @media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+
+<nav class="hud">
+  <a href="index.html#stages" class="back">Stages</a>
+  <a href="index.html" class="mono-mark">FS</a>
+  <a href="index.html#contact">Contact</a>
+</nav>
+
+<main class="wrap">
+  <header class="p">
+    <div class="stage-no">Stage 01 / 03</div>
+    <h1>Boss fight,<br>broken screen</h1>
+    <p class="lede">A 3D sword duel against a state-machine boss: dodge, parry, and land a Judgement Cut. I built it for two modules at once, so the gameplay comes from 3D Game Engine and the screen effects from Shader Optimisation. All seven of those post-processing effects are my own URP renderer features.</p>
+    <dl class="facts">
+      <div><dt>Role</dt><dd>Solo</dd></div>
+      <div><dt>Engine</dt><dd>Unity 6 · URP</dd></div>
+      <div><dt>Language</dt><dd>C# · HLSL</dd></div>
+      <div><dt>Duration</dt><dd><span class="todo">~X weeks</span></dd></div>
+      <div><dt>Module</dt><dd>DX1219 × 3D GEng</dd></div>
+    </dl>
+  </header>
+
+  <section class="play" aria-label="Playable build">
+    <div class="screen">
+      <button class="load desktop-only" id="load">▶ Click to load<small>≈ <span class="todo">XX</span> MB · keyboard + mouse</small></button>
+      <a class="load mobile-only" href="#" data-msg="Trailer not uploaded yet">▶ Watch trailer<small>The build needs a keyboard and mouse</small></a>
+      <button class="fs desktop-only" id="fs">⛶ Fullscreen</button>
+    </div>
+    <aside class="controls">
+      <h2>Controls</h2>
+      <dl>
+        <dt><kbd>WASD</kbd></dt><dd>Move</dd>
+        <dt><kbd>Mouse</kbd></dt><dd>Camera</dd>
+        <dt><kbd>LMB</kbd></dt><dd>Attack</dd>
+        <dt><kbd class="todo">?</kbd></dt><dd>Parry</dd>
+        <dt><kbd class="todo">?</kbd></dt><dd>Judgement Cut</dd>
+        <dt><kbd class="todo">?</kbd></dt><dd>Emote wheel</dd>
+      </dl>
+      <p class="note">Esc frees your mouse. The page never takes over your browser, so "◀ Stages" is always at the top.</p>
+    </aside>
+  </section>
+
+  <div class="sys-head"><h2>What I built</h2><small>Problem → decision → outcome</small></div>
+
+  <article class="sys">
+    <div>
+      <h3><span>A</span>Pluggable boss brain</h3>
+      <div class="pdo">
+        <div><b>Problem</b><p>The boss needs to chase, pick between attacks and change behaviour as its health drops. Written as one big <code>switch</code>, every new attack meant touching every other state.</p></div>
+        <div><b>Decision</b><p>States are ScriptableObject assets built from small <em>Actions</em> (do this every frame) and <em>Transitions</em> (a <em>Decision</em> picks the next state). The AI is wired up in the Inspector instead of in code.</p></div>
+        <div><b>Outcome</b><p>New behaviours are new assets, not edits to old ones. I reused the same pattern for every enemy in my 2D game, where health-threshold decisions make goblins and bats retreat. <span class="todo">add a number: states / reused assets</span></p></div>
+      </div>
+    </div>
+    <div class="media">
+      <div class="file">State.cs</div>
+<pre><span class="k">public class</span> State : ScriptableObject
+{
+    <span class="k">public</span> StateAction[] actions;
+    <span class="k">public</span> StateTransition[] transitions;
+
+    <span class="k">public void</span> UpdateState(StateController c)
+    {
+        <span class="k">foreach</span> (<span class="k">var</span> a <span class="k">in</span> actions) a.Act(c);
+
+        <span class="k">foreach</span> (<span class="k">var</span> t <span class="k">in</span> transitions)
+        {
+            State next = t.decision.Decide(c)
+                ? t.trueState : t.falseState;
+
+            <span class="c">// "remain" is a sentinel: stay put, check the next transition</span>
+            <span class="k">if</span> (next != c.remainState)
+            {
+                c.TransitionToState(next);
+                <span class="k">return</span>;
+            }
+        }
+    }
+}</pre>
+    </div>
+  </article>
+
+  <article class="sys">
+    <div>
+      <h3><span>B</span>Judgement Cut</h3>
+      <div class="pdo">
+        <div><b>Problem</b><p>A signature move has to feel cinematic, but a cutscene would take control away from the player and break the fight's rhythm.</p></div>
+        <div><b>Decision</b><p>Everything runs on animation events in a single clip. The event track hides the player, swings an orbital camera around them, pulses the FOV with a sine wave, deals damage with an overlap box, and fires a Cinemachine impulse.</p></div>
+        <div><b>Outcome</b><p>Timing lives in the animation, not in code, so tuning the move means dragging event markers. <span class="todo">add a GIF of the move here</span></p></div>
+      </div>
+    </div>
+    <div class="media">
+      <img src="img/boss.jpg" alt="Player facing the golem boss">
+      <div class="file">JudgementCut.cs — FOV pulse</div>
+<pre>fovTimer += Time.deltaTime * fovOscillationSpeed;
+
+<span class="c">// one full sine cycle over the move, clamped so it never warps</span>
+<span class="k">float</span> fov = originalFov
+          + Mathf.Sin(fovTimer * Mathf.PI * <span class="s">2f</span>) * fovAmplitude;
+cam.Lens.FieldOfView = Mathf.Clamp(fov, minFovClamp, maxFovClamp);</pre>
+    </div>
+  </article>
+
+  <article class="sys">
+    <div>
+      <h3><span>C</span>Screen shatter</h3>
+      <div class="pdo">
+        <div><b>Problem</b><p>The biggest hit should feel like it breaks the game itself, and it has to stay cheap enough to run every frame during a fight.</p></div>
+        <div><b>Decision</b><p>One full-screen URP pass. <code>floor(uv * size)</code> groups pixels into shards, and a hash per shard gives each one its own offset direction. A crack texture masks the lines so the edges stay sharp.</p></div>
+        <div><b>Outcome</b><p>It's one full-screen pass with two texture samples, and gameplay drives it through a Volume parameter, alongside my bloom, chromatic aberration, colourscale, distortion, blur and vignette.</p></div>
+      </div>
+    </div>
+    <div class="media">
+      <img src="img/shader.jpg" alt="Boss fight with colourscale and distortion ripple">
+      <div class="file">ShatterShader.shader — Frag</div>
+<pre><span class="k">float2</span> cell  = floor(i.uv * _Shatter_Size);    <span class="c">// which shard</span>
+<span class="k">float</span>  angle = random2D(cell) * <span class="s">6.28318</span>;     <span class="c">// same for the whole shard</span>
+<span class="k">float2</span> offset = float2(cos(angle), sin(angle))
+              * _Shatter_Intensity * <span class="s">0.05</span>;
+
+<span class="k">if</span> (crackMask > <span class="s">0.01</span>)                      <span class="c">// crack line: clean</span>
+    <span class="k">return</span> SAMPLE_TEXTURE2D_X(_BlitTexture, sampler_BlitTexture, i.uv);
+<span class="k">return</span> SAMPLE_TEXTURE2D_X(_BlitTexture, sampler_BlitTexture, i.uv + offset);</pre>
+    </div>
+  </article>
+
+  <div class="next">
+    <div class="links"><a href="#" data-msg="Trailer not uploaded yet">Trailer ↗</a></div>
+    <a href="#" data-msg="Stage 02 page coming soon"><small>Next stage ▶</small>02 Cave platformer</a>
+  </div>
+</main>
+
+<footer><span>© 2026 Fabian Sih</span><span><a href="index.html#contact">Contact →</a></span></footer>
+<div id="toast">Build not uploaded yet</div>
+
+<script>
+const toast = msg => { const t = document.getElementById('toast'); t.textContent = msg; t.style.opacity = 1; setTimeout(() => t.style.opacity = 0, 1600); };
+// shortcut: swaps in the Unity loader once the build exists; for now it just says so
+document.getElementById('load').onclick = () => toast('Build not uploaded yet');
+document.addEventListener('click', e => { const a = e.target.closest('a[href="#"]'); if (a) { e.preventDefault(); toast(a.dataset.msg || 'Coming soon'); } });
+document.getElementById('fs').onclick = () => document.querySelector('.screen').requestFullscreen?.();
+</script>
+</body>
+</html>
