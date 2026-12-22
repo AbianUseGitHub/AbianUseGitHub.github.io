@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cave platformer — Fabian Sih</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=IBM+Plex+Mono:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="project.css">
+<link rel="stylesheet" href="demos.css">
+<script defer src="demos.js"></script>
+</head>
+<body>
+<nav class="hud"><a class="back" href="index.html#stages">Stages</a><a href="index.html" class="mono-mark">FS</a><a href="index.html#contact">Contact →</a></nav>
+<main class="wrap">
+  <header class="p">
+    <div class="stage-no">Stage 02 / 04</div>
+    <h1>Cave platformer</h1>
+    <p class="lede">I built three levels around a knight, a campfire and enemies that know when to retreat. Goblins close in on foot, bats dive from above and the final boss switches between melee and laser attacks.</p>
+    <dl class="facts"><div><dt>Role</dt><dd>Solo</dd></div><div><dt>Engine</dt><dd>Unity 2D</dd></div><div><dt>Language</dt><dd>C#</dd></div><div><dt>Project</dt><dd>2D Game Engine</dd></div></dl>
+  </header>
+  <section class="watch" aria-label="Cave platformer gameplay">
+    <video playsinline muted controls preload="none" poster="media/cave.jpg" src="media/cave.mp4"></video>
+    <aside><h2>Game controls</h2><dl><dt>A / D</dt><dd>Move</dd><dt>Space</dt><dd>Jump</dd><dt>Shift</dt><dd>Sprint</dd><dt>Left click</dt><dd>Attack</dd><dt>Q</dt><dd>Roll</dd></dl>
+      <a class="launch" href="games/cave/index.html" data-play="games/cave/index.html" data-title="Cave platformer">Play WebGL build ▶</a>
+      <a href="#demo">Try A* pathfinding ↓</a>
+    </aside>
+  </section>
+  <div id="demo" data-demo="cave"></div>
+  <div class="sys-head"><h2>What I built</h2></div>
+  <article class="sys">
+  <div>
+    <h3><span>A</span>When to retreat</h3>
+    <div class="pdo">
+      <div><b>Problem</b><p>A wounded enemy that turns back the moment it heals can get stuck switching between combat and retreat.</p></div>
+      <div><b>Decision</b><p>I gave the goblin and bat separate thresholds. They retreat at about 30% health and return to idle once they recover to about 70%.</p></div>
+      <div><b>Outcome</b><p>The gap lets an enemy commit to recovery. The same decision works for enemies with different health totals.</p></div>
+    </div>
+  </div>
+  <div class="media"><div class="file">IsHealthBelowThreshold.cs · excerpt</div>
+    <pre><code>float maxHealth = stats.GetMaxHealth();
+float currentHealth = stats.GetCurrentHealth();
+
+if (maxHealth &lt;= 0) return false;
+
+float healthPercent = currentHealth / maxHealth;
+return healthPercent &lt;= HealthThreshold;</code></pre>
+  </div>
+</article><article class="sys">
+  <div>
+    <h3><span>B</span>One action, two targets</h3>
+    <div class="pdo">
+      <div><b>Problem</b><p>A goblin chasing the player and a goblin looking for a campfire both need a destination.</p></div>
+      <div><b>Decision</b><p>I made the target tag configurable on a ScriptableObject. The action finds the nearest matching object by distance and passes it to the A* Pathfinding Project component.</p></div>
+      <div><b>Outcome</b><p>I can change what the enemy seeks by swapping the action asset. The navigation component handles the route around obstacles.</p></div>
+    </div>
+  </div>
+  <div class="media"><div class="file">PathfindAction.cs · excerpt</div>
+    <pre><code>if (nearestTarget == null) return;
+
+AIDestinationSetter aiDestSetter =
+    controller.GetComponent&lt;AIDestinationSetter&gt;();
+if (aiDestSetter != null)
+{
+    aiDestSetter.target = nearestTarget.transform;
+    controller.animator.SetBool(&quot;isMoving&quot;, true);
+
+    Vector3 moveDirection =
+        nearestTarget.transform.position - currentPosition;
+    controller.FlipTowards(moveDirection);
+}</code></pre>
+  </div>
+</article>
+  <div class="next"><a href="index.html#stages"><small>Return to</small>All stages</a>
+    <a href="island.html"><small>Next stage →</small>DURT</a>
+  </div>
+</main>
+<footer><span>© 2026 Fabian Sih</span><a href="cv.html">Résumé ↗</a></footer>
+</body>
+</html>

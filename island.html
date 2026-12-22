@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DURT — Survival Island — Fabian Sih</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=IBM+Plex+Mono:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="project.css">
+<link rel="stylesheet" href="demos.css">
+<script defer src="demos.js"></script>
+</head>
+<body>
+<nav class="hud"><a class="back" href="index.html#stages">Stages</a><a href="index.html" class="mono-mark">FS</a><a href="index.html#contact">Contact →</a></nav>
+<main class="wrap">
+  <header class="p">
+    <div class="stage-no">Stage 03 / 04</div>
+    <h1>DURT</h1>
+    <p class="lede">DURT is our team’s survival game, set on an island that changes with every seed. My work covered the terrain generator, traversal and the elephant boss, including its water-projectile attacks.</p>
+    <dl class="facts"><div><dt>Role</dt><dd>Programmer · Team of 4</dd></div><div><dt>Engine</dt><dd>Unity</dd></div><div><dt>Language</dt><dd>C#</dd></div><div><dt>Project</dt><dd>WIU · Team 17</dd></div></dl>
+  </header>
+  <section class="watch" aria-label="DURT gameplay">
+    <video playsinline muted controls preload="none" poster="media/island.jpg" src="media/island.mp4"></video>
+    <aside><h2>Game controls</h2><dl><dt>WASD</dt><dd>Move</dd><dt>Space</dt><dd>Jump</dd><dt>V</dt><dd>Switch camera</dd><dt>Left Ctrl</dt><dd>Slide</dd></dl>
+      <a href="#demo">Generate an island ↓</a>
+    </aside>
+  </section>
+  <section class="watch" aria-label="DURT trailer">
+    <video playsinline controls preload="none" poster="media/durt.jpg" src="media/durt.mp4"></video>
+    <aside><h2>Team trailer</h2><p>Our team’s launch trailer for DURT. It has sound.</p></aside>
+  </section>
+  <div id="demo" data-demo="island"></div>
+  <div class="sys-head"><h2>What I built</h2></div>
+  <article class="sys">
+  <div>
+    <h3><span>A</span>Finding the coastline</h3>
+    <div class="pdo">
+      <div><b>Problem</b><p>Layered noise gives the terrain variety, but a high point on the edge can leave a cliff cut off by the map boundary.</p></div>
+      <div><b>Decision</b><p>I normalised the map coordinates around the centre and used the larger distance along either axis to look up a falloff value. Subtracting it pushes the edges below the waterline.</p></div>
+      <div><b>Outcome</b><p>Changing the seed reshapes the interior while keeping an ocean border. I used Poisson-disc sampling to space out objects on the resulting terrain.</p></div>
+    </div>
+  </div>
+  <div class="media"><div class="file">F_FalloffGenerator.cs · excerpt</div>
+    <pre><code>float x = i / (float)size * 2 - 1;
+float y = j / (float)size * 2 - 1;
+float value = Mathf.Max(Mathf.Abs(x), Mathf.Abs(y));
+map[i, j] = Evaluate(value);</code></pre>
+  </div>
+</article><article class="sys">
+  <div>
+    <h3><span>B</span>Grappling uphill</h3>
+    <div class="pdo">
+      <div><b>Problem</b><p>A single jump height can leave the player short of a high grapple point. A target below them needs a different arc.</p></div>
+      <div><b>Decision</b><p>I calculate the height of the anchor relative to the player. For targets above the player I add clearance above the anchor. For lower targets I keep just the clearance.</p></div>
+      <div><b>Outcome</b><p>The player can grapple up to a ledge or back down the slope. Swinging and wall-running give them ways to continue across the island.</p></div>
+    </div>
+  </div>
+  <div class="media"><div class="file">F_Grappling.cs · excerpt</div>
+    <pre><code>float grapplePointRelativeYPos =
+    grapplePoint.y - lowestPoint.y;
+float highestPointOnArc =
+    grapplePointRelativeYPos + overshootYAxis;
+
+if (grapplePointRelativeYPos &lt; 0)
+    highestPointOnArc = overshootYAxis;
+
+pm.JumpToPosition(grapplePoint, highestPointOnArc);</code></pre>
+  </div>
+</article>
+  <div class="next"><a href="index.html#stages"><small>Return to</small>All stages</a>
+    <a href="kaldora.html"><small>Next stage →</small>Kaldora</a>
+  </div>
+</main>
+<footer><span>© 2026 Fabian Sih</span><a href="cv.html">Résumé ↗</a></footer>
+</body>
+</html>

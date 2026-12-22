@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kaldora — Fabian Sih</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=IBM+Plex+Mono:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="project.css">
+<link rel="stylesheet" href="demos.css">
+<script defer src="demos.js"></script>
+</head>
+<body>
+<nav class="hud"><a class="back" href="index.html#stages">Stages</a><a href="index.html" class="mono-mark">FS</a><a href="index.html#contact">Contact →</a></nav>
+<main class="wrap">
+  <header class="p">
+    <div class="stage-no">Stage 04 / 04</div>
+    <h1>Kaldora</h1>
+    <p class="lede">My Year 3 hunting game brings together two systems I wanted to understand deeply. A procedural landscape changes between expeditions, and a dragon can reshape it again during a fight.</p>
+    <dl class="facts"><div><dt>Role</dt><dd>Gameplay programmer</dd></div><div><dt>Engine</dt><dd>Unity 6 · URP</dd></div><div><dt>Language</dt><dd>C# · Compute shaders</dd></div><div><dt>Project</dt><dd>IWP · In development</dd></div></dl>
+  </header>
+  <section class="watch" aria-label="Kaldora gameplay">
+    <video playsinline muted controls preload="none" poster="media/kaldora.jpg" src="media/kaldora.mp4"></video>
+    <aside><h2>Alpha footage</h2><p>Watch for the jungle greatsword hits, the crater in the desert and the dragon’s approach in the snow.</p>
+      <a href="#demo">Explore the boss AI ↓</a>
+    </aside>
+  </section>
+  <div id="demo" data-demo="kaldora"></div>
+  <div class="sys-head"><h2>What I built</h2></div>
+  <article class="sys">
+  <div>
+    <h3><span>A</span>A dragon with readable tells</h3>
+    <div class="pdo">
+      <div><b>Problem</b><p>A dragon has to notice the hunter, face them and choose an attack. I needed a way to tell which decision caused a charge or a pause.</p></div>
+      <div><b>Decision</b><p>I built a generic state machine that tracks the current state, the previous state and time since the last transition. A change event lets the debug display follow each transition.</p></div>
+      <div><b>Outcome</b><p>I can trace a hunt one decision at a time. The player and weapons use the same state-machine structure with their own behaviours.</p></div>
+    </div>
+  </div>
+  <div class="media"><div class="file">StateMachine.cs · excerpt</div>
+    <pre><code>public void ChangeState(State&lt;TOwner&gt; next)
+{
+    if (next == null || next == CurrentState) return;
+
+    CurrentState?.Exit();
+    PreviousState = CurrentState;
+    CurrentState = next;
+    TimeInState = 0f;
+    CurrentState.Enter();
+
+    StateChanged?.Invoke(PreviousState, CurrentState);
+}</code></pre>
+  </div>
+</article><article class="sys">
+<div><h3><span>B</span>Terrain that takes a hit</h3>
+<div class="pdo">
+<div><b>Problem</b><p>I wanted a heavy impact to leave a crater that changes the ground under the hunter.</p></div>
+<div><b>Decision</b><p>I use GPU marching cubes to build chunks of terrain from a three-dimensional field of density values. An impact changes the values around the contact point. The affected chunks rebuild their surface.</p></div>
+<div><b>Outcome</b><p>The alpha footage shows the desert surface giving way during a dive attack. The same terrain system generates the jungle and snow regions.</p></div>
+</div></div>
+<div class="media"><img src="media/kaldora.jpg" alt="A greatsword hunter facing the dragon in the snow biome"></div>
+</article>
+<article class="sys">
+<div><h3><span>C</span>Building the hunt loop</h3><p>From the hub, the hunter takes a quest, gathers materials and returns to the forge. Weapon upgrades have to survive the trip back to camp and the next save reload.</p></div>
+<div class="pdo"><div><b>Development workflow</b><p>I use Claude Code with MCP tools to inspect Unity scenes and iterate on gameplay. For weapon upgrades I used AI-assisted code review to check edge cases like double-clicking an upgrade and loading older saves.</p></div>
+<div><b>In progress</b><p>I’m tuning weapon timings, boss behaviour and the terrain around the edges of each hunt.</p></div></div>
+</article>
+  <div class="next"><a href="index.html#stages"><small>Return to</small>All stages</a>
+    <a href="boss-fight.html"><small>Next stage →</small>Boss fight, broken screen</a>
+  </div>
+</main>
+<footer><span>© 2026 Fabian Sih</span><a href="cv.html">Résumé ↗</a></footer>
+</body>
+</html>
